@@ -24,13 +24,13 @@ if [[ "${AIP_STORAGE_URI:-}" == gs://* ]]; then
     TARGET_DIR="/opt/huggingface/model"
     mkdir -p "$TARGET_DIR"
 
-    if ! command -v gsutil &>/dev/null; then
-        echo "ERROR: gsutil command not found. Please install Google Cloud SDK." >&2
+    if ! command -v gcloud &>/dev/null; then
+        echo "ERROR: gcloud command not found. Please install Google Cloud SDK." >&2
         exit 1
     fi
 
-    echo "INFO: Running: gsutil -m cp -e -r \"$AIP_STORAGE_URI/*\" \"$TARGET_DIR\""
-    if ! gsutil -m cp -e -r "$AIP_STORAGE_URI/*" "$TARGET_DIR"; then
+    echo "INFO: Running: gcloud storage cp --ignore-symlinks --recursive \"$AIP_STORAGE_URI/*\" \"$TARGET_DIR\""
+    if ! gcloud storage cp --ignore-symlinks --recursive "$AIP_STORAGE_URI/*" "$TARGET_DIR"; then
         echo "ERROR: Failed to download model from GCS." >&2
         exit 1
     fi
