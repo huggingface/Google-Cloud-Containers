@@ -17,11 +17,11 @@ if [[ $AIP_STORAGE_URI == gs://* ]]; then
     TARGET_DIR="/opt/huggingface/model"
     mkdir -p "$TARGET_DIR"
 
-    # Use gsutil to copy the content from GCS to the target directory
-    echo "Running: gsutil -m cp -e -r "$AIP_STORAGE_URI/*" "$TARGET_DIR""
-    gsutil -m cp -e -r "$AIP_STORAGE_URI/*" "$TARGET_DIR"
+    # Use gcloud storage to copy the content from GCS to the target directory
+    echo "Running: gcloud storage cp --ignore-symlinks --recursive "$AIP_STORAGE_URI/*" "$TARGET_DIR""
+    gcloud storage cp --ignore-symlinks --recursive "$AIP_STORAGE_URI/*" "$TARGET_DIR"
 
-    # Check if gsutil command was successful
+    # Check if gcloud storage command was successful
     if [ $? -eq 0 ]; then
         echo "Model downloaded successfully to ${TARGET_DIR}."
         # Update MODEL_ID to point to the local directory
