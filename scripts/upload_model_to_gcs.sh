@@ -2,7 +2,7 @@
 
 # This script downloads a model from HuggingFace and uploads it to a bucket in Google Cloud Storage.
 # Requirements:
-# `huggingface_hub`, `hf_transfer`, `gcloud`, and `gsutil` installed and authenticated
+# `huggingface_hub`, `hf_transfer`, and `gcloud` installed and authenticated
 # Usage:
 # ./upload_model_to_gcs.sh --model-id meta-llama/Meta-Llama-3-8B-Instruct --gcs gs://hf-models-gke-bucket/Meta-Llama-3-8B-Instruct --location us-central1
 
@@ -59,7 +59,7 @@ echo "Download successfully completed!"
 # Parse the bucket from the provided $GCS_BUCKET path i.e. given gs://bucket-name/dir, extract bucket-name
 BUCKET_NAME=$(echo $GCS_BUCKET | cut -d'/' -f3)
 # Check if the bucket exists, if not create it
-if [ -z "$(gsutil ls | grep gs://$BUCKET_NAME)" ]; then
+if [ -z "$(gcloud storage ls | grep gs://$BUCKET_NAME)" ]; then
 	echo "Bucket gs://$BUCKET_NAME does not exist, so creating it now..."
 	if [ -z "$LOCATION" ]; then
 		gcloud storage buckets create gs://$BUCKET_NAME --default-storage-class=STANDARD --uniform-bucket-level-access
@@ -76,7 +76,7 @@ fi
 
 # Upload the downloaded models to Google Cloud Storage
 echo "Uploading model files to $GCS_BUCKET..."
-gsutil -o GSUtil:parallel_composite_upload_threshold=150M -m cp -e -r $LOCAL_DIR/* $GCS_BUCKET
+gcloud storage cp --ignore-symlinks --recursive $LOCAL_DIR/* $GCS_BUCKET
 echo "Upload successfully completed!"
 
 # Remove all files and hidden files in the target directory

@@ -99,11 +99,10 @@ This is an optional step in the tutorial, since you may want to reuse an existin
 
 Otherwise, to upload a model from the Hugging Face Hub to a GCS Bucket, you can use the script [scripts/upload_model_to_gcs.sh](../../../scripts/upload_model_to_gcs.sh), which will download the model from the Hugging Face Hub and upload it to the GCS Bucket (and create the bucket if not created already).
 
-The `gsutil` component should be installed via `gcloud`, and the Python packages `huggingface_hub` with the extra `hf_transfer`, and the package `crcmod` should also be installed.
+The `gcloud` CLI already includes `gcloud storage`, so only the Python package `huggingface_hub` with the extra `hf_transfer` needs to be installed.
 
 ```bash
-gcloud components install gsutil
-pip install --upgrade --quiet "huggingface_hub[hf_transfer]" crcmod
+pip install --upgrade --quiet "huggingface_hub[hf_transfer]"
 ```
 
 Then, you can run the script to download the model from the Hugging Face Hub and then upload it to the GCS Bucket:
